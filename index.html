@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Juros Compostos</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="container mt-4">
+
+    <h1>Calculadora de Juros Compostos</h1>
+
+    <input id="capital" class="form-control mb-2" type="number" placeholder="Valor inicial  R$">
+
+    <input id="taxa" class="form-control mb-2" type="number" placeholder="Taxa de juros (%)">
+
+    <select id="tipoTaxa" class="form-select mb-2">
+        <option value="mes">Mensal</option>
+        <option value="ano">Anual</option>
+    </select>
+
+    <input id="tempo" class="form-control mb-2" type="number" placeholder="Período">
+
+    <select id="tipoTempo" class="form-select mb-2">
+        <option value="mes">Meses</option>
+        <option value="ano">Anos</option>
+    </select>
+
+    <button class="btn btn-primary" onclick="calcular()">
+        Calcular
+    </button>
+
+    <div id="resultado" class="alert alert-success mt-3">
+        Resultado
+    </div>
+
+    <script>
+        function calcular() {
+
+            let c = Number(document.getElementById("capital").value);
+            let i = Number(document.getElementById("taxa").value) / 100;
+            let n = Number(document.getElementById("tempo").value);
+
+            let taxa = document.getElementById("tipoTaxa").value;
+            let periodo = document.getElementById("tipoTempo").value;
+
+            if (taxa == "mes" && periodo == "ano") {
+                n = n * 12;
+            }
+
+            if (taxa == "ano" && periodo == "mes") {
+                n = n / 12;
+            }
+
+            let m = c * ((1 + i) ** n);
+
+            document.getElementById("resultado").innerHTML =
+                "Total: R$ " + m.toFixed(2);
+        }
+    </script>
+
+</body>
+</html>
+
